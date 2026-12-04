@@ -13,7 +13,7 @@
 
 <a id="english"></a>
 
-## English
+## English · [简体中文](README.zh-CN.md)
 
 `align` is a lightweight Agent Skill that helps an AI and a user build shared understanding before execution.
 
