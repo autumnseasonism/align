@@ -6,7 +6,6 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Language: English](https://img.shields.io/badge/Language-English-blue.svg)](SKILL.md)
-[![中文版本](https://img.shields.io/badge/中文版本-简体中文-red.svg)](SKILL.zh-CN.md)
 
 **[English](#english) · [简体中文](#简体中文)**
 
@@ -42,7 +41,6 @@ Copy [`SKILL.md`](SKILL.md) into the `align` skill directory used by the Agent r
 | File | Description |
 | --- | --- |
 | [`SKILL.md`](SKILL.md) | English skill definition |
-| [`SKILL.zh-CN.md`](SKILL.zh-CN.md) | Simplified Chinese skill definition |
 | [`LICENSE`](LICENSE) | MIT License |
 
 <a id="简体中文"></a>
@@ -73,7 +71,6 @@ Copy [`SKILL.md`](SKILL.md) into the `align` skill directory used by the Agent r
 | 文件 | 说明 |
 | --- | --- |
 | [`SKILL.md`](SKILL.md) | 英文技能定义 |
-| [`SKILL.zh-CN.md`](SKILL.zh-CN.md) | 简体中文技能定义 |
 | [`LICENSE`](LICENSE) | MIT 开源协议 |
 
 ---
