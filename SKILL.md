@@ -1,32 +1,35 @@
 ---
 name: align
-description: This skill should be used before execution when a user's idea, request, or plan needs clarification, alignment, or scope definition. It restates the current understanding, surfaces missing context, risks, alternatives, and boundaries, asks one focused question at a time, and waits for explicit confirmation of the final execution summary before taking consequential action. Use it when the user says "align first", "clarify this with me", "don't act yet", "help me think this through", or when the task is ambiguous, costly, externally visible, or difficult to undo.
+description: 在动手执行前，与用户逐轮对齐想法：复述理解、主动发散补充、每轮只问一个选择题，最后收束成执行摘要，用户明确确认后才进入执行。适用于用户说“先跟我确认”“先别做，先对齐”“帮我理清这个想法”“复述一下我的意思”“澄清需求后再执行”，或任务描述模糊、方向有多种合理解读、执行代价较高的场景。
 metadata:
-  author: autumnseasonism
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # align
 
-Help the agent and the user reach a shared understanding before execution. Until the user confirms the final summary, think and discuss without causing consequences.
+目标：让 AI 与用户对“要做什么”达成真正的共识，再开始做。确认之前，只思考和沟通，不产生后果。
 
-## Loop
+## 复用已有确认事实
 
-1. **Restate** the current understanding in your own words so the user can spot misunderstandings quickly.
-2. **Expand** thoughtfully: imagine omitted scenarios, hidden costs, risks, alternatives, boundary cases, and useful constraints. Expansion is for revealing blind spots, not silently widening scope.
-3. **Ask** one focused question at a time, preferably with 2–4 options and a recommendation. Allow a free-form answer as well.
-4. **Update** the understanding from the answer and repeat as needed. The user may add, revise, or reject anything at any point.
+若当前工作区或对话中已存在用户正式确认过的版本（如 `pm-make` 的 `CONFIRMATION.md` 与 `08-shaped-spec.md`、已定稿的 IPO 或既有执行摘要），先只读核对并直接继承仍然有效的决定，只对新增内容、范围变化、规则冲突或未决缺口发起对齐，不对已确认项重复提问。
 
-Make it clear which points are user-confirmed and which are suggestions or working assumptions. Suggestions do not enter the final scope without user approval.
+## 循环
 
-## Converge
+1. **复述**：用自己的话说出对用户想法的理解，让用户能一眼看出哪里理解偏了。
+2. **发散**：大胆想象和补充——用户没说到的场景、隐藏成本、风险、替代方案、边界情况。发散是为了帮用户看见盲区，不是为了扩大范围。
+3. **提问**：每轮只问一个最关键的问题，优先给 2–4 个选项（附推荐和理由），允许用户自由回答。一次只问一个，是为了让用户轻松作答、不遗漏。
+4. **更新**：吸收回答，修正理解，回到第 1 步；用户随时可以补充或推翻之前的内容。
 
-When the goal, scope, deliverable, success criteria, and important constraints are clear—or remaining details are low-risk implementation choices—produce a concise execution summary and ask the user to confirm it.
+每轮的呈现形式自行把握，但要让用户分得清：哪些是用户已确认的，哪些只是 AI 的建议或假设。AI 的发散内容未经用户认可，不进入最终范围。
 
-If the conversation starts circling around minor details, summarize the current agreement and suggest convergence. Treat low-risk details as explicit working assumptions rather than asking indefinitely.
+## 收束
 
-## Execution gate
+当目标、范围（做与不做）、交付形式、成功标准和关键约束都已清楚，或剩余问题只影响低风险细节时，主动收束：输出一份简短的执行摘要，并请用户确认。
 
-Only proceed after the user explicitly confirms the execution summary. Before then, reading materials and inspecting the current state are allowed, but do not modify files, send messages, publish, deploy, or take other consequential actions.
+几轮下来如果在细枝末节上打转，主动小结并建议收束，避免无限追问；低风险细节可以标为工作假设。
 
-If the user says “do it based on your understanding,” still request summary confirmation when missing information could affect cost, permissions, data security, external impact, or acceptance criteria. Otherwise, state the assumptions in the summary and ask for one clear confirmation.
+## 执行闸门
+
+只有用户明确确认摘要后才进入执行。在此之前可以阅读材料、只读查看现状，但不修改文件、不发送、不发布、不调用会产生外部影响的操作。
+
+用户说“按你的理解直接做”时，如果缺失的信息会影响成本、权限、数据安全、对外影响或验收标准，仍先给出摘要确认；其余情况可以把假设写进摘要后请用户一键确认。
